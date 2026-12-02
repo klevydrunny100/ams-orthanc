@@ -13,6 +13,22 @@ function esc(s) {
     .replaceAll('"', '&quot;')
 }
 
+async function loadConnection() {
+  try {
+    const res = await fetch('/ams/connection')
+    const data = await res.json()
+    document.getElementById('connAet').textContent = data.aet
+    document.getElementById('connDicom').textContent = String(data.dicomPort)
+    document.getElementById('connHttp').textContent = String(data.httpPort)
+    document.getElementById('connState').textContent = data.dicomListening
+      ? 'DICOM a escutar'
+      : 'DICOM parado'
+    document.getElementById('connHint').textContent = data.howToConnect?.fromViewer || ''
+  } catch {
+    document.getElementById('connState').textContent = 'erro'
+  }
+}
+
 async function loadExplorer() {
   const res = await fetch('/ams/explorer')
   const data = await res.json()
@@ -137,6 +153,7 @@ tree.addEventListener('click', async (e) => {
   }
 })
 
+loadConnection()
 loadExplorer().catch((err) => {
   tree.innerHTML = `<p class="empty">Erro a carregar: ${esc(err.message)}</p>`
 })

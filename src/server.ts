@@ -4,6 +4,7 @@ import multer from 'multer'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createApiRouter } from './api/routes.js'
+import { getDimseInfo, startDimseServer } from './dicom/dimse.js'
 import { storeDicomBuffer } from './dicom/store.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -77,11 +78,38 @@ app.post('/tools/upload-multipart', upload.array('files', 500), (req, res) => {
 })
 
 app.get('/health', (_req, res) => {
-  res.json({ ok: true, service: 'ams-orthanc', port: PORT })
+  res.json({ ok: true, service: 'ams-orthanc', httpPort: PORT, dicom: getDimseInfo() })
 })
 
-app.listen(PORT, HOST, () => {
-  console.log(`AMS Orthanc a escutar em http://${HOST === '0.0.0.0' ? '127.0.0.1' : HOST}:${PORT}`)
-  console.log(`UI:  http://127.0.0.1:${PORT}/`)
-  console.log(`API: http://127.0.0.1:${PORT}/system`)
+app.get('/ams/connection', (_req, res) => {
+  const dimse = getDimseInfo()
+  res.json({
+    name: 'AMS Orthanc',
+    aet: dimse.aet,
+    dicomPort: dimse.port,
+    dicomListening: dimse.listening,
+    httpPort: PORT,
+    howToConnect: {
+      fromViewer: `No Weasis/RadiAnt/outro PACS: Host=IP_DESTE_PC Port=${dimse.port} AET=${dimse.aet}`,
+      cEcho: `Teste C-ECHO para AET ${dimse.aet} na porta ${dimse.port}`,
+      cStore: `Envie estudos (C-STORE) para AET ${dimse.aet}:${dimse.port}`,
+      webUpload: 'Também pode carregar .dcm pela UI / multipart',
+    },
+  })
+})
+
+async function main() {
+  await startDimseServer()
+  app.listen(PORT, HOST, () => {
+    const dimse = getDimseInfo()
+    console.log(`AMS Orthanc HTTP  http://127.0.0.1:${PORT}`)
+    console.log(`AMS Orthanc DICOM ${dimse.aet} @ 0.0.0.0:${dimse.port} (C-ECHO / C-STORE / C-FIND)`)
+    console.log(`UI:  http://127.0.0.1:${PORT}/`)
+    console.log(`API: http://127.0.0.1:${PORT}/system`)
+  })
+}
+
+main().catch((err) => {
+  console.error('Falha a arrancar AMS Orthanc:', err)
+  process.exit(1)
 })

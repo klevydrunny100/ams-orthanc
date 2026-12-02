@@ -86,6 +86,58 @@ body {
   margin: 0 auto;
 }
 
+.connection {
+  grid-column: 1 / -1;
+}
+
+.connection .lead {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.conn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 0.75rem;
+}
+
+.conn-grid div {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  background: rgba(0, 196, 187, 0.06);
+}
+
+.conn-grid dt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.conn-grid dd {
+  margin: 0.2rem 0 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1rem;
+  color: #b8fffb;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .conn-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);

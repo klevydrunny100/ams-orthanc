@@ -1,5 +1,6 @@
 import { Router, type Request, type Response } from 'express'
 import fs from 'node:fs'
+import { getDimseInfo } from '../dicom/dimse.js'
 import {
   deleteInstance,
   deletePatient,
@@ -16,7 +17,7 @@ import {
   storeDicomBuffer,
 } from '../dicom/store.js'
 
-const VERSION = '0.1.0'
+const VERSION = '0.2.0'
 const NAME = 'AMS Orthanc'
 const AET = process.env.AMS_AET || 'AMSORTHANC'
 
@@ -125,13 +126,15 @@ export function createApiRouter(): Router {
 
   api.get('/system', (_req, res) => {
     const s = stats()
+    const dimse = getDimseInfo()
     res.json({
       Name: NAME,
       Version: VERSION,
       ApiVersion: 8,
       DatabaseVersion: 1,
-      DicomAet: AET,
-      DicomPort: Number(process.env.AMS_DICOM_PORT || 0),
+      DicomAet: dimse.aet || AET,
+      DicomPort: dimse.port,
+      DicomListening: dimse.listening,
       HttpPort: Number(process.env.PORT || 8042),
       IsHttpServerSecure: false,
       PluginsEnabled: false,
@@ -139,7 +142,7 @@ export function createApiRouter(): Router {
       Username: '',
       Stats: s,
       Vendor: 'Anytech Medical Service',
-      Product: 'AMS Orthanc (lightweight)',
+      Product: 'AMS Orthanc (DICOM SCP + REST)',
     })
   })
 

@@ -2,14 +2,15 @@
 
 Servidor DICOM **leve** inspirado no [Orthanc](https://www.orthanc-server.com/), feito para a Anytech Medical Service.
 
-Pacote MVP:
+O que inclui (v0.2):
 
-- REST compatível com o estilo Orthanc (`/patients`, `/studies`, `/series`, `/instances`)
-- Upload DICOM (raw `POST /instances` ou multipart na UI)
+- **DICOM SCP** na porta **4242** — C-ECHO, C-STORE, C-FIND (AET `AMSORTHANC`)
+- REST estilo Orthanc (`/patients`, `/studies`, `/series`, `/instances`)
+- Upload DICOM pela UI / `POST /instances`
 - Armazenamento em disco + índice SQLite
-- UI web para explorar pacientes / estudos / séries
+- UI web com dados de ligação (AET / portas)
 
-> Não é o Orthanc oficial. Não inclui ainda C-STORE/C-FIND/C-MOVE nem DICOMweb completo.
+> Não é o Orthanc oficial (ainda sem C-MOVE completo nem DICOMweb).
 
 ## Arranque
 
@@ -18,7 +19,21 @@ npm install
 npm run dev
 ```
 
-Abra [http://127.0.0.1:8042](http://127.0.0.1:8042) (porta padrão Orthanc).
+- UI / REST: [http://127.0.0.1:8042](http://127.0.0.1:8042)
+- DICOM: **AET `AMSORTHANC`**, porta **4242**
+
+No Windows pode fazer duplo clique em `ABRIR-NO-PC.bat` (precisa de Node.js LTS).
+
+### Ligar um viewer (Weasis, RadiAnt, outro Orthanc)
+
+| Campo | Valor |
+| --- | --- |
+| Host | IP do PC onde corre o AMS Orthanc (`127.0.0.1` se for o mesmo PC) |
+| Porta DICOM | `4242` |
+| Called AET | `AMSORTHANC` |
+| Calling AET | o AET do viewer (ex. `WEASIS`) |
+
+Teste primeiro com **C-ECHO**. Depois envie estudos com **C-STORE**.
 
 ## API rápida
 

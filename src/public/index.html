@@ -23,9 +23,21 @@
     </header>
 
     <main class="layout">
+      <section class="panel connection" id="connection">
+        <h1>Ligação DICOM</h1>
+        <p class="lead">Como o Orthanc: outros PACS/viewers enviam estudos para este AET.</p>
+        <dl class="conn-grid">
+          <div><dt>AET</dt><dd id="connAet">—</dd></div>
+          <div><dt>Porta DICOM</dt><dd id="connDicom">—</dd></div>
+          <div><dt>HTTP / UI</dt><dd id="connHttp">—</dd></div>
+          <div><dt>Estado</dt><dd id="connState">—</dd></div>
+        </dl>
+        <p class="hint" id="connHint">No Weasis / RadiAnt / Orthanc remoto: Host = IP deste PC, Porta = DICOM, Called AET = AET acima. Teste com C-ECHO.</p>
+      </section>
+
       <section class="panel upload">
-        <h1>Carregar DICOM</h1>
-        <p>Arraste ficheiros <code>.dcm</code> ou uma pasta. Os estudos ficam indexados e disponíveis via API.</p>
+        <h1>Carregar DICOM (web)</h1>
+        <p>Arraste ficheiros <code>.dcm</code>. Também pode receber por <strong>C-STORE</strong> na porta DICOM.</p>
         <label class="drop" id="drop">
           <input id="fileInput" type="file" multiple accept=".dcm,.dicom,application/dicom,*/*" hidden />
           <span>Solte DICOM aqui ou clique para escolher</span>
