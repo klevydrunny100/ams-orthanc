@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AMS Orthanc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <header class="top">
+      <div class="brand">
+        <strong>AMS Orthanc</strong>
+        <span>Servidor DICOM leve · REST estilo Orthanc</span>
+      </div>
+      <div class="stats" id="stats">—</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel upload">
+        <h1>Carregar DICOM</h1>
+        <p>Arraste ficheiros <code>.dcm</code> ou uma pasta. Os estudos ficam indexados e disponíveis via API.</p>
+        <label class="drop" id="drop">
+          <input id="fileInput" type="file" multiple accept=".dcm,.dicom,application/dicom,*/*" hidden />
+          <span>Solte DICOM aqui ou clique para escolher</span>
+        </label>
+        <div class="progress" id="progress" hidden></div>
+      </section>
+
+      <section class="panel explorer">
+        <div class="explorer-head">
+          <h2>Explorador</h2>
+          <button type="button" id="refresh" class="ghost">Actualizar</button>
+        </div>
+        <div id="tree" class="tree">
+          <p class="empty">Ainda sem estudos. Carregue DICOM para começar.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>API Orthanc-like em <code>/patients</code> · <code>/studies</code> · <code>/series</code> · <code>/instances</code></span>
+      <a href="/system" target="_blank" rel="noreferrer">/system</a>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
